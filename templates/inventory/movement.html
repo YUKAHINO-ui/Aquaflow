@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}Stock movement | AquaFlow{% endblock %}
+{% block content %}<div class="form-card"><h2>Record stock movement</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Save movement</button></form></div>{% endblock %}

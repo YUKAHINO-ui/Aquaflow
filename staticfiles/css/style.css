@@ -1,0 +1,15 @@
+:root { --aqua: #087e8b; --deep: #07545b; --pale: #eaf8f8; }
+body { background: #f5f8fa; color: #20333a; min-height: 100vh; }
+.aqua-nav { background: linear-gradient(90deg, var(--deep), var(--aqua)); }
+.hero { background: linear-gradient(120deg, #e0f7fa, #f1fbff); border: 1px solid #cdebed; }
+.btn-primary { background: var(--aqua); border-color: var(--aqua); }
+.btn-primary:hover { background: var(--deep); border-color: var(--deep); }
+.card, .stat-card, .form-card { border: 1px solid #e4ecef; border-radius: 16px; box-shadow: 0 6px 22px rgba(20,60,70,.05); background: white; }
+.stat-card { padding: 20px; height: 100%; }
+.stat-card span { display:block; color:#647982; font-size:.9rem; }
+.stat-card strong { display:block; font-size:1.8rem; margin-top:8px; }
+.form-card { max-width: 620px; margin: 0 auto; padding: 28px; }
+.form-card input, .form-card select, .form-card textarea { width:100%; padding:9px 11px; border:1px solid #ced9de; border-radius:8px; }
+.form-card label { font-weight:600; }
+.form-card ul.errorlist { color:#b42318; }
+table { background:white; }

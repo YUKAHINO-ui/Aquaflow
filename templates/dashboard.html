@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block title %}Dashboard | AquaFlow{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><div><h2 class="mb-1">{{ dashboard_role }} Dashboard</h2><p class="text-secondary mb-0">Welcome, {{ user.first_name|default:user.username }}.</p></div>{% if dashboard_role == 'Admin' and user.is_staff %}<a class="btn btn-outline-primary" href="{% url 'admin:index' %}">Admin Site</a>{% endif %}</div>
+{% if dashboard_role == 'Admin' or dashboard_role == 'Staff' %}
+<div class="row g-3 mb-4">
+<div class="col-md-4"><div class="stat-card"><span>Paid orders today</span><strong>{{ today_paid_orders }}</strong></div></div>
+<div class="col-md-4"><div class="stat-card"><span>Income received today</span><strong>₱{{ today_income|floatformat:2 }}</strong></div></div>
+<div class="col-md-4"><div class="stat-card"><span>Pending orders</span><strong>{{ pending_orders }}</strong></div></div>
+{% if dashboard_role == 'Admin' %}
+<div class="col-md-4"><div class="stat-card"><span>Customers</span><strong>{{ total_customers }}</strong></div></div>
+<div class="col-md-4"><div class="stat-card"><span>All orders</span><strong>{{ total_orders }}</strong></div></div>
+{% endif %}
+</div>
+{% endif %}
+{% if dashboard_role == 'Customer' %}
+<a class="btn btn-primary mb-3" href="{% url 'create_order' %}">Place an order</a>
+<h4>My recent orders</h4>{% include 'orders/order_table.html' with orders=my_orders %}
+{% elif dashboard_role == 'Delivery Man' %}
+<div class="d-flex justify-content-between align-items-center mb-2"><h4>My assigned deliveries</h4><a class="btn btn-outline-primary" href="{% url 'delivery_list' %}">View deliveries</a></div>{% include 'orders/order_table.html' with orders=deliveries %}
+{% else %}
+<div class="d-flex justify-content-between mb-2"><h4>Recent orders</h4><a href="{% url 'order_list' %}">View all</a></div>{% include 'orders/order_table.html' with orders=recent_orders %}
+{% endif %}
+{% endblock %}

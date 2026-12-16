@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}Orders | AquaFlow{% endblock %}
+{% block content %}<div class="d-flex justify-content-between align-items-center mb-3"><h2>Orders</h2>{% if user.role == 'CUSTOMER' %}<a class="btn btn-primary" href="{% url 'create_order' %}">Place order</a>{% endif %}</div>
+{% include 'orders/order_table.html' with orders=orders %}
+{% if user.role == 'ADMIN' or user.role == 'STAFF' or user.is_superuser %}
+<div class="card p-3 mt-4"><h5>Update order status / record payment</h5><p class="text-secondary small">Use the Django admin for detailed order management, or use the links below.</p>
+{% for order in orders %}<div class="d-flex flex-wrap gap-2 align-items-center border-bottom py-2"><span class="me-auto">Order #{{ order.id }} · {{ order.customer.username }}</span>
+<form method="post" action="{% url 'update_order' order.id %}" class="d-flex gap-2">{% csrf_token %}<select name="status" class="form-select form-select-sm">{% for value,label in order.STATUS %}<option value="{{ value }}" {% if order.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="btn btn-sm btn-outline-primary">Update</button></form>
+<a class="btn btn-sm btn-outline-success" href="{% url 'record_payment' order.id %}">Payment</a></div>{% endfor %}</div>{% endif %}{% endblock %}

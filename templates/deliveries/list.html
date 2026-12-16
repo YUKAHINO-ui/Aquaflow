@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block title %}Deliveries | AquaFlow{% endblock %}
+{% block content %}
+<h2>Deliveries</h2>
+{% if assignment_form %}
+  <div class="card p-3 mb-4">
+    <h5>Assign delivery rider</h5>
+    <form method="post" action="{% url 'assign_delivery' %}" class="row g-3 align-items-end">
+      {% csrf_token %}
+      <div class="col-md-5">{{ assignment_form.order.label_tag }}{{ assignment_form.order }}{{ assignment_form.order.errors }}</div>
+      <div class="col-md-5">{{ assignment_form.assigned_to.label_tag }}{{ assignment_form.assigned_to }}{{ assignment_form.assigned_to.errors }}</div>
+      <div class="col-md-2"><button class="btn btn-primary w-100">Assign rider</button></div>
+    </form>
+  </div>
+{% endif %}
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Order</th><th>Customer</th><th>Address</th><th>Assigned to</th><th>Order status</th><th>Payment</th><th>Action</th></tr></thead><tbody>{% for d in deliveries %}<tr><td>#{{ d.order.id }}</td><td>{{ d.order.customer.get_full_name|default:d.order.customer.username }}</td><td>{{ d.order.delivery_address }}</td><td>{{ d.assigned_to|default:"Unassigned" }}</td><td>{{ d.order.get_status_display }}</td><td>{{ d.order.get_payment_status_display }}</td><td>{% if user.role == 'DELIVERY_MAN' and d.order.status == 'OUT' %}{% if d.order.payment_status == 'PAID' %}<form method="post" action="{% url 'mark_delivered' d.order.id %}">{% csrf_token %}<button class="btn btn-sm btn-success">Mark delivered</button></form>{% else %}<form method="post" action="{% url 'accept_delivery_payment' d.order.id %}">{% csrf_token %}<button class="btn btn-sm btn-outline-primary">Accept payment</button></form>{% endif %}{% elif d.order.status == 'DELIVERED' %}<span class="badge text-bg-success">Delivered</span>{% else %}<span class="text-secondary">Awaiting dispatch</span>{% endif %}</td></tr>{% empty %}<tr><td colspan="7">No delivery assignments.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

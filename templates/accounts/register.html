@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Register | AquaFlow{% endblock %}
+{% block content %}<div class="form-card"><h2>Create customer account</h2><p class="text-secondary">Register to place and track orders.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary w-100">Create account</button></form>
+<p class="mt-3 mb-0">Already registered? <a href="{% url 'login' %}">Log in</a></p></div>{% endblock %}

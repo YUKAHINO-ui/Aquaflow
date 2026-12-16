@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}Sales report | AquaFlow{% endblock %}
+{% block content %}<h2>Sales report</h2><div class="row g-3 mb-3"><div class="col-md-4"><div class="stat-card"><span>Paid sales total</span><strong>₱{{ summary.total_sales|default:0|floatformat:2 }}</strong></div></div><div class="col-md-4"><div class="stat-card"><span>Paid orders</span><strong>{{ summary.order_count|default:0 }}</strong></div></div></div>{% include 'orders/order_table.html' with orders=orders %}{% endblock %}

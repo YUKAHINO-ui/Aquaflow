@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}Place order | AquaFlow{% endblock %}
+{% block content %}<div class="form-card"><h2>Place an order</h2><p class="text-secondary">Choose a product and quantity. Staff will confirm your order.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary w-100">Submit order</button></form></div>{% endblock %}
